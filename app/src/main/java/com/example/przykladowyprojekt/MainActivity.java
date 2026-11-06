@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private Button buttonDalej, buttonWstecz, buttonLosuj;
-    private int ktorepytanie = 0;
+    private int ktorezdjecie = 0;
 
 
 
@@ -36,11 +36,18 @@ public class MainActivity extends AppCompatActivity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        ktorepytanie++;
+                        ktorezdjecie++;
                     }
                 }
         );
-
+        buttonWstecz.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        ktorezdjecie--;
+                    }
+                }
+        );
 
 
     }
