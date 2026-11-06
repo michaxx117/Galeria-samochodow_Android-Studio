@@ -12,8 +12,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
+    Random random = new Random();
     protected static ArrayList<Integer> imageViewsArray;
     private Button buttonDalej, buttonWstecz, buttonLosuj;
     private int ktorezdjecie = 0;
@@ -54,6 +56,15 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(View view) {
                         ktorezdjecie--;
+                        pokazZdjecie(ktorezdjecie);
+                    }
+                }
+        );
+        buttonLosuj.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        ktorezdjecie = random.nextInt(imageViewsArray.size());
                         pokazZdjecie(ktorezdjecie);
                     }
                 }
