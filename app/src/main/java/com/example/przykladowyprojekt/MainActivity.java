@@ -3,6 +3,7 @@ package com.example.przykladowyprojekt;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,10 +11,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
+    protected static ArrayList<Integer> imageViewsArray;
     private Button buttonDalej, buttonWstecz, buttonLosuj;
     private int ktorezdjecie = 0;
 
+    private ImageView imageView;
 
 
 
@@ -29,14 +34,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
             //pusty, wyglad, przyciski, dalej dziala
         });
+        imageView = findViewById(R.id.imageViewauto1);
         buttonDalej = findViewById(R.id.buttondalej);
         buttonWstecz = findViewById(R.id.buttonwstecz);
         buttonLosuj = findViewById(R.id.buttonlosuj);
+        listaaut();
+        pokazZdjecie(ktorezdjecie);
         buttonDalej.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         ktorezdjecie++;
+                        pokazZdjecie(ktorezdjecie);
                     }
                 }
         );
@@ -45,10 +54,22 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(View view) {
                         ktorezdjecie--;
+                        pokazZdjecie(ktorezdjecie);
                     }
                 }
         );
 
 
+
+    }
+    private void pokazZdjecie (int ktore){
+        imageView.setImageResource(imageViewsArray.get(ktore));
+    }
+    private void listaaut(){
+        imageViewsArray = new ArrayList<>();
+        imageViewsArray.add(R.drawable.auto1);
+        imageViewsArray.add(R.drawable.auto2);
+        imageViewsArray.add(R.drawable.auto3);
+        imageViewsArray.add(R.drawable.auto4);
     }
 }
